@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: d-vivid-consultant
+    env: node
+    plan: starter
+    nodeVersion: 20
+    buildCommand: pnpm install && pnpm build
+    startCommand: pnpm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PERPLEXITY_API_KEY
+        sync: false
+      - key: NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: NEXT_PUBLIC_APP_NAME
+        value: D-Vivid Consultant
+      - key: NEXT_PUBLIC_APP_DOMAIN
+        generateValue: true
+      - key: NEXT_PUBLIC_CLERK_SIGN_IN_URL
+        value: /auth/signin
+      - key: NEXT_PUBLIC_CLERK_SIGN_UP_URL
+        value: /auth/signup
+      - key: NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL
+        value: /app
+      - key: NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL
+        value: /app

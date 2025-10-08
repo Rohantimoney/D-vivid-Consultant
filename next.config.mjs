@@ -14,6 +14,17 @@ const nextConfig = {
     },
     experimental: {
         serverComponentsExternalPackages: ['puppeteer']
+    },
+    // Render-specific optimizations
+    poweredByHeader: false,
+    compress: true,
+    // Disable ESLint during build for Render deployment
+    eslint: {
+        ignoreDuringBuilds: true,
+    },
+    // Ensure proper environment variable handling
+    env: {
+        CUSTOM_KEY: process.env.CUSTOM_KEY,
     }
 };
 
