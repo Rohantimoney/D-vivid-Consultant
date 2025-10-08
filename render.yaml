@@ -6,6 +6,8 @@ services:
     nodeVersion: 20
     buildCommand: pnpm install && pnpm build
     startCommand: pnpm start
+    # Ensure proper routing for Next.js
+    healthCheckPath: /
     envVars:
       - key: NODE_ENV
         value: production

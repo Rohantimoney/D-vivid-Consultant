@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // Disable standalone for Windows compatibility, Render will handle it
+    // output: 'standalone',
     images: {
         remotePatterns: [
             {
@@ -13,7 +15,8 @@ const nextConfig = {
         ]
     },
     experimental: {
-        serverComponentsExternalPackages: ['puppeteer']
+        serverComponentsExternalPackages: ['puppeteer'],
+        instrumentationHook: true, // Debug logging
     },
     // Render-specific optimizations
     poweredByHeader: false,
@@ -22,10 +25,12 @@ const nextConfig = {
     eslint: {
         ignoreDuringBuilds: true,
     },
+    // Fix routing issues on Render
+    trailingSlash: false,
     // Ensure proper environment variable handling
     env: {
         CUSTOM_KEY: process.env.CUSTOM_KEY,
-    }
+    },
 };
 
 export default nextConfig;

@@ -3,6 +3,7 @@ import puppeteer from 'puppeteer'
 
 export async function POST(request: NextRequest) {
   try {
+    console.log('📄 PDF Generation API - Route accessed successfully')
     const results = await request.json()
     console.log('📄 PDF Generation - Received data:', JSON.stringify(results, null, 2))
     

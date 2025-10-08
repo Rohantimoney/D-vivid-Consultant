@@ -53,7 +53,7 @@ interface LLMResponse {
 
 export async function POST(request: NextRequest) {
   try {
-    console.log('🔍 Analyze-results API called');
+    console.log('🔍 Analyze-results API - Route accessed successfully');
     const studentData: StudentData = await request.json()
     console.log('📥 Received student data:', JSON.stringify(studentData, null, 2));
     
